@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang='sv'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Interaktiv multiplikation med decimaltal</title>
+    <style>
+        .grid {
+            display: grid;
+            gap: 2px;
+        }
+        .cell {
+            width: 40px;
+            height: 40px;
+            border: 1px solid black;
+            background-color: white;
+            cursor: pointer;
+        }
+        .filled {
+            background-color: lightblue;
+        }
+        #feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Välj typ av modell</h2>
+    <button onclick="createGrid(1, 10)">Tiondelar (1×10)</button>
+    <button onclick="createGrid(10, 10)">Hundradelar (10×10)</button>
+
+    <h3>Klicka på rutorna för att färglägga</h3>
+    <div id="grid" class="grid"></div>
+
+    <h3>Skriv uttryck</h3>
+    <label>Multiplikation med decimaltal: <input id="decimalExpr" type="text"></label><br>
+    <label>Multiplikation med bråk: <input id="fractionExpr" type="text"></label><br>
+    <label>Resultat som decimaltal: <input id="resultExpr" type="text"></label><br>
+    <button onclick="checkAnswers()">Kontrollera</button>
+
+    <div id="feedback"></div>
+
+    <script>
+        let filledCount = 0;
+        let totalCells = 0;
+
+        function createGrid(rows, cols) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            grid.style.gridTemplateColumns = `repeat(${cols}, 40px)`;
+            filledCount = 0;
+            totalCells = rows * cols;
+
+            for (let i = 0; i < totalCells; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.onclick = function() {
+                    if (cell.classList.contains('filled')) {
+                        cell.classList.remove('filled');
+                        filledCount--;
+                    } else {
+                        cell.classList.add('filled');
+                        filledCount++;
+                    }
+                };
+                grid.appendChild(cell);
+            }
+        }
+
+        function checkAnswers() {
+            const decimalExpr = document.getElementById('decimalExpr').value.trim();
+            const fractionExpr = document.getElementById('fractionExpr').value.trim();
+            const resultExpr = document.getElementById('resultExpr').value.trim();
+
+            let correctDecimal = `${filledCount} × ${1 / totalCells}`.replace('.', ',');
+            let correctFraction = `${filledCount} × 1/${totalCells}`;
+            let correctResult = (filledCount / totalCells).toFixed(2).replace('.', ',');
+
+            let feedback = `Rätt uttryck: ${correctDecimal} eller ${correctFraction} = ${correctResult}`;
+            document.getElementById('feedback').innerText = feedback;
+        }
+    </script>
+</body>
+</html>
